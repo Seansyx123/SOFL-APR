@@ -1,0 +1,17 @@
+process Withdraw (amount, newBal)
+state
+  balance: nat;
+  dailyUsed: nat;
+  dailyLimit: nat;
+inv
+  balance >= 0 and dailyUsed >= 0 and dailyLimit >= 0
+pre
+  amount > 0
+  and amount <= balance
+  and (dailyUsed + amount) <= dailyLimit
+post
+  balance = ~balance - amount
+  and dailyUsed = ~dailyUsed + amount
+  and newBal = balance
+  and dailyLimit = ~dailyLimit
+end_process

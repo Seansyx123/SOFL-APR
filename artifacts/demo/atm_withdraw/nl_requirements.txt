@@ -1,0 +1,10 @@
+Title: ATM withdraw
+
+Given an account with current balance and a daily withdrawal limit, withdraw an amount.
+The withdrawal is allowed only when:
+- amount > 0
+- amount <= balance
+- (dailyUsed + amount) <= dailyLimit
+
+If the withdrawal is allowed, the new balance equals old balance minus amount,
+dailyUsed increases by amount, and newBal outputs the new balance.

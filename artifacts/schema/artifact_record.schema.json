@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SOFL-Repairer Artifact Record",
+  "type": "object",
+  "required": ["id", "dataset", "project", "bug_id", "nl_requirements", "sofl_spec", "tests"],
+  "properties": {
+    "id": {"type": "string"},
+    "dataset": {"type": "string", "enum": ["Defects4J", "QuixBugs", "RWB", "demo"]},
+    "project": {"type": "string"},
+    "bug_id": {"type": "string"},
+    "nl_requirements": {"type": "string", "description": "Path to NL requirements text"},
+    "sofl_spec": {"type": "string", "description": "Path to SOFL specification file"},
+    "tests": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Paths to generated test files"
+    },
+    "notes": {"type": "string"}
+  }
+}
